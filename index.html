@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SkyFare ML | Prédiction du Prix des Billets d'Avion</title>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link visually-hidden">Aller au simulateur de vol</a>
+
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="brand-badge">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
+          </svg>
+          <span>Modèle Random Forest · Aviation</span>
+        </div>
+        <h1 id="main-content" tabindex="-1">Prédiction du Prix de Billet d'Avion</h1>
+        <p class="hero-subtitle">
+          Sélectionnez votre compagnie aérienne, votre itinéraire, vos escales et vos horaires pour estimer instantanément le tarif du billet.
+        </p>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="workspace-grid">
+        <section class="card form-card" aria-labelledby="form-heading">
+          <div class="card-header">
+            <h2 id="form-heading">Paramètres du vol</h2>
+            <span id="model-status" class="status-pill" aria-live="polite">Chargement du modèle…</span>
+          </div>
+
+          <form id="flight-form" novalidate>
+            <!-- 1. Compagnie aérienne (Airline) -->
+            <div class="field field-full">
+              <label for="airline">
+                Compagnie aérienne (Airline) <span class="req" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="airline"
+                name="airline"
+                class="brand-select"
+                required
+                data-error="airline-error"
+              >
+                <button type="button">
+                  <selectedcontent></selectedcontent>
+                </button>
+                <option value="" disabled selected>Cliquez pour choisir une compagnie aérienne…</option>
+              </select>
+              <div id="airline-hint" class="hint">
+                Liste exacte des 12 compagnies de la colonne <code>Airline</code> du dataset.
+              </div>
+              <div id="airline-error" class="error-msg">
+                <span role="img" aria-label="Attention">⚠</span>
+                <span class="error-text">Veuillez sélectionner une compagnie aérienne.</span>
+              </div>
+            </div>
+
+            <!-- 2. Départ (Source) & Arrivée (Destination) -->
+            <div class="field-row">
+              <div class="field">
+                <label for="source">
+                  Aéroport de départ (Source) <span class="req" aria-hidden="true">*</span>
+                </label>
+                <select
+                  id="source"
+                  name="source"
+                  class="brand-select"
+                  required
+                  data-error="source-error"
+                >
+                  <button type="button">
+                    <selectedcontent></selectedcontent>
+                  </button>
+                  <option value="" disabled selected>Choisir le départ…</option>
+                </select>
+                <div id="source-error" class="error-msg">
+                  <span role="img" aria-label="Attention">⚠</span>
+                  <span class="error-text">Veuillez sélectionner la ville de départ.</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="destination">
+                  Aéroport d'arrivée (Destination) <span class="req" aria-hidden="true">*</span>
+                </label>
+                <select
+                  id="destination"
+                  name="destination"
+                  class="brand-select"
+                  required
+                  disabled
+                  data-error="destination-error"
+                >
+                  <button type="button">
+                    <selectedcontent></selectedcontent>
+                  </button>
+                  <option value="" disabled selected>Choisissez d'abord le départ…</option>
+                </select>
+                <div id="destination-error" class="error-msg">
+                  <span role="img" aria-label="Attention">⚠</span>
+                  <span class="error-text">Veuillez sélectionner une destination différente du départ.</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="route-hint" class="route-banner" hidden aria-live="polite"></div>
+
+            <!-- 3. Escales (Total_Stops) -->
+            <fieldset class="stops-fieldset" id="stops-fieldset">
+              <legend>Escales (Total_Stops) <span class="req" aria-hidden="true">*</span></legend>
+              <div id="stops-group" class="stops-grid"></div>
+            </fieldset>
+
+            <!-- 4. Date et Horaires -->
+            <div class="field-row three-cols">
+              <div class="field">
+                <label for="journey-date">
+                  Date du voyage <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="date"
+                  id="journey-date"
+                  name="journeyDate"
+                  value="2019-05-15"
+                  required
+                  data-error="date-error"
+                />
+                <span class="hint">Saison d'entraînement : mars – juin</span>
+                <div id="date-error" class="error-msg">
+                  <span role="img" aria-label="Attention">⚠</span>
+                  <span class="error-text">Veuillez choisir une date de voyage.</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="dep-time">
+                  Heure de départ <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="time"
+                  id="dep-time"
+                  name="depTime"
+                  value="09:30"
+                  required
+                  data-error="dep-error"
+                />
+                <div id="dep-error" class="error-msg">
+                  <span role="img" aria-label="Attention">⚠</span>
+                  <span class="error-text">Veuillez saisir l'heure de départ.</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="arrival-time">
+                  Heure d'arrivée <span class="req" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="time"
+                  id="arrival-time"
+                  name="arrivalTime"
+                  value="12:20"
+                  required
+                  data-error="arr-error"
+                />
+                <div id="arr-error" class="error-msg">
+                  <span role="img" aria-label="Attention">⚠</span>
+                  <span class="error-text">Veuillez saisir l'heure d'arrivée.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Durée du vol (Duration) -->
+            <div class="field-row">
+              <div class="field">
+                <label for="duration-hours">Durée — Heures</label>
+                <input
+                  type="number"
+                  id="duration-hours"
+                  name="durationHours"
+                  min="0"
+                  max="60"
+                  value="2"
+                  required
+                  data-error="dur-hours-error"
+                />
+                <div id="dur-hours-error" class="error-msg">
+                  <span role="img" aria-label="Attention">⚠</span>
+                  <span class="error-text">Nombre d'heures invalide (0 à 60).</span>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="duration-mins">Durée — Minutes</label>
+                <input
+                  type="number"
+                  id="duration-mins"
+                  name="durationMins"
+                  min="0"
+                  max="59"
+                  value="50"
+                  required
+                  data-error="dur-mins-error"
+                />
+                <div id="dur-mins-error" class="error-msg">
+                  <span role="img" aria-label="Attention">⚠</span>
+                  <span class="error-text">Nombre de minutes invalide (0 à 59).</span>
+                </div>
+              </div>
+            </div>
+            <p class="hint duration-note" id="duration-note">
+              Calculée automatiquement à partir des horaires (modifiable manuellement pour les longs vols multi-escales &gt; 24 h).
+            </p>
+
+            <div class="form-actions">
+              <button type="submit" id="predict-btn" class="btn-primary">
+                <span>Prédire le prix du billet</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14" />
+                  <path d="m12 5 7 7-7 7" />
+                </svg>
+              </button>
+              <button type="reset" id="reset-btn" class="btn-secondary">Réinitialiser</button>
+            </div>
+          </form>
+        </section>
+
+        <aside class="sidebar">
+          <section class="card result-card" aria-labelledby="result-heading">
+            <h2 id="result-heading">Estimation du tarif</h2>
+            <div id="prediction-output" class="prediction-box" role="status" aria-live="polite">
+              <p class="placeholder-state">
+                Choisissez votre compagnie, le trajet et les escales, puis cliquez sur <strong>« Prédire le prix du billet »</strong>.
+              </p>
+            </div>
+          </section>
+
+          <section class="card metrics-card" aria-labelledby="metrics-heading">
+            <h2 id="metrics-heading">Performance du modèle</h2>
+            <dl class="metrics-list" id="metrics-list">
+              <div class="metric-item">
+                <dt>Score R²</dt>
+                <dd id="metric-r2">—</dd>
+              </div>
+              <div class="metric-item">
+                <dt>Erreur moyenne (MAE)</dt>
+                <dd id="metric-mae">—</dd>
+              </div>
+              <div class="metric-item">
+                <dt>RMSE</dt>
+                <dd id="metric-rmse">—</dd>
+              </div>
+              <div class="metric-item">
+                <dt>Vols d'entraînement</dt>
+                <dd id="metric-samples">—</dd>
+              </div>
+            </dl>
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Interface statique alimentée par le pipeline RandomForestRegressor exporté depuis <code>Data_Train.xlsx</code>.</p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,257 @@
+[
+  {
+    "input": {
+      "airline": "Jet Airways",
+      "source": "Delhi",
+      "destination": "Cochin",
+      "totalStops": "1 stop",
+      "journeyDay": 6,
+      "journeyMonth": 6,
+      "depHour": 17,
+      "depMinute": 30,
+      "arrivalHour": 4,
+      "arrivalMinute": 25,
+      "durationHours": 10,
+      "durationMins": 55
+    },
+    "sklearnPrediction": 12306.79
+  },
+  {
+    "input": {
+      "airline": "IndiGo",
+      "source": "Kolkata",
+      "destination": "Banglore",
+      "totalStops": "1 stop",
+      "journeyDay": 12,
+      "journeyMonth": 5,
+      "depHour": 6,
+      "depMinute": 20,
+      "arrivalHour": 10,
+      "arrivalMinute": 20,
+      "durationHours": 4,
+      "durationMins": 0
+    },
+    "sklearnPrediction": 4225.14
+  },
+  {
+    "input": {
+      "airline": "Multiple carriers",
+      "source": "Delhi",
+      "destination": "Cochin",
+      "totalStops": "1 stop",
+      "journeyDay": 21,
+      "journeyMonth": 5,
+      "depHour": 8,
+      "depMinute": 0,
+      "arrivalHour": 21,
+      "arrivalMinute": 0,
+      "durationHours": 13,
+      "durationMins": 0
+    },
+    "sklearnPrediction": 11005.66
+  },
+  {
+    "input": {
+      "airline": "Air Asia",
+      "source": "Banglore",
+      "destination": "Delhi",
+      "totalStops": "non-stop",
+      "journeyDay": 24,
+      "journeyMonth": 6,
+      "depHour": 23,
+      "depMinute": 55,
+      "arrivalHour": 2,
+      "arrivalMinute": 45,
+      "durationHours": 2,
+      "durationMins": 50
+    },
+    "sklearnPrediction": 4174.22
+  },
+  {
+    "input": {
+      "airline": "Air India",
+      "source": "Banglore",
+      "destination": "New Delhi",
+      "totalStops": "1 stop",
+      "journeyDay": 12,
+      "journeyMonth": 3,
+      "depHour": 7,
+      "depMinute": 30,
+      "arrivalHour": 22,
+      "arrivalMinute": 35,
+      "durationHours": 15,
+      "durationMins": 5
+    },
+    "sklearnPrediction": 10658.97
+  },
+  {
+    "input": {
+      "airline": "IndiGo",
+      "source": "Kolkata",
+      "destination": "Banglore",
+      "totalStops": "non-stop",
+      "journeyDay": 15,
+      "journeyMonth": 3,
+      "depHour": 10,
+      "depMinute": 10,
+      "arrivalHour": 12,
+      "arrivalMinute": 55,
+      "durationHours": 2,
+      "durationMins": 45
+    },
+    "sklearnPrediction": 4410.86
+  },
+  {
+    "input": {
+      "airline": "Jet Airways",
+      "source": "Delhi",
+      "destination": "Cochin",
+      "totalStops": "2 stops",
+      "journeyDay": 21,
+      "journeyMonth": 3,
+      "depHour": 13,
+      "depMinute": 55,
+      "arrivalHour": 18,
+      "arrivalMinute": 50,
+      "durationHours": 28,
+      "durationMins": 55
+    },
+    "sklearnPrediction": 9258.48
+  },
+  {
+    "input": {
+      "airline": "Vistara",
+      "source": "Kolkata",
+      "destination": "Banglore",
+      "totalStops": "1 stop",
+      "journeyDay": 24,
+      "journeyMonth": 3,
+      "depHour": 9,
+      "depMinute": 55,
+      "arrivalHour": 22,
+      "arrivalMinute": 10,
+      "durationHours": 12,
+      "durationMins": 15
+    },
+    "sklearnPrediction": 12633.74
+  },
+  {
+    "input": {
+      "airline": "Air India",
+      "source": "Banglore",
+      "destination": "Delhi",
+      "totalStops": "non-stop",
+      "journeyDay": 6,
+      "journeyMonth": 4,
+      "depHour": 21,
+      "depMinute": 5,
+      "arrivalHour": 23,
+      "arrivalMinute": 55,
+      "durationHours": 2,
+      "durationMins": 50
+    },
+    "sklearnPrediction": 5356.75
+  },
+  {
+    "input": {
+      "airline": "Jet Airways",
+      "source": "Banglore",
+      "destination": "Delhi",
+      "totalStops": "non-stop",
+      "journeyDay": 12,
+      "journeyMonth": 6,
+      "depHour": 19,
+      "depMinute": 50,
+      "arrivalHour": 22,
+      "arrivalMinute": 50,
+      "durationHours": 3,
+      "durationMins": 0
+    },
+    "sklearnPrediction": 7244.68
+  },
+  {
+    "input": {
+      "airline": "SpiceJet",
+      "source": "Banglore",
+      "destination": "Delhi",
+      "totalStops": "non-stop",
+      "journeyDay": 15,
+      "journeyMonth": 6,
+      "depHour": 5,
+      "depMinute": 55,
+      "arrivalHour": 8,
+      "arrivalMinute": 35,
+      "durationHours": 2,
+      "durationMins": 40
+    },
+    "sklearnPrediction": 3793.0
+  },
+  {
+    "input": {
+      "airline": "Air India",
+      "source": "Kolkata",
+      "destination": "Banglore",
+      "totalStops": "2 stops",
+      "journeyDay": 12,
+      "journeyMonth": 5,
+      "depHour": 9,
+      "depMinute": 25,
+      "arrivalHour": 13,
+      "arrivalMinute": 45,
+      "durationHours": 28,
+      "durationMins": 20
+    },
+    "sklearnPrediction": 12864.3
+  },
+  {
+    "input": {
+      "airline": "Air Asia",
+      "source": "Delhi",
+      "destination": "Cochin",
+      "totalStops": "1 stop",
+      "journeyDay": 27,
+      "journeyMonth": 6,
+      "depHour": 16,
+      "depMinute": 45,
+      "arrivalHour": 22,
+      "arrivalMinute": 25,
+      "durationHours": 5,
+      "durationMins": 40
+    },
+    "sklearnPrediction": 7061.02
+  },
+  {
+    "input": {
+      "airline": "Vistara Premium economy",
+      "source": "Banglore",
+      "destination": "New Delhi",
+      "totalStops": "non-stop",
+      "journeyDay": 24,
+      "journeyMonth": 3,
+      "depHour": 19,
+      "depMinute": 40,
+      "arrivalHour": 22,
+      "arrivalMinute": 20,
+      "durationHours": 2,
+      "durationMins": 40
+    },
+    "sklearnPrediction": 7488.86
+  },
+  {
+    "input": {
+      "airline": "Air India",
+      "source": "Kolkata",
+      "destination": "Banglore",
+      "totalStops": "3 stops",
+      "journeyDay": 1,
+      "journeyMonth": 4,
+      "depHour": 5,
+      "depMinute": 50,
+      "arrivalHour": 21,
+      "arrivalMinute": 50,
+      "durationHours": 16,
+      "durationMins": 0
+    },
+    "sklearnPrediction": 12741.41
+  }
+]
